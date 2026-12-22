@@ -1,5 +1,5 @@
 /* La app abre sin conexión: páginas primero de la red, fotos y librerías primero de la copia. */
-const V = "recetas-275e16dc", BASE = ["./", "app.js", "platos.js", "fotos.js", "nube.js", "nube.css", "config.js", "lib/firebase-app-compat.js", "lib/firebase-auth-compat.js", "lib/firebase-firestore-compat.js"];
+const V = "recetas-869599f9", BASE = ["./", "app.js", "platos.js", "fotos.js", "nube.js", "nube.css", "config.js", "lib/firebase-app-compat.js", "lib/firebase-auth-compat.js", "lib/firebase-firestore-compat.js"];
 self.addEventListener("install", e => e.waitUntil(caches.open(V).then(c => c.addAll(BASE)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith("recetas-") && x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {

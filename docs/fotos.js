@@ -114,5 +114,23 @@ const FOTOS = {
   "autor": "Juan Emilio Prades Bel",
   "lic": "CC BY 4.0",
   "url": "https://commons.wikimedia.org/wiki/File:Estofado_de_ternera_con_patatas_nuevas._Ragout.jpg"
+ },
+ "cauliflower-rice": {
+  "f": "cauliflower-rice.jpg",
+  "autor": "Sharon Chen from Austin, United States",
+  "lic": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Easy_Fried_Cauliflower_Rice-1_(31717741910).jpg"
+ },
+ "brocoli-atun-y-queso": {
+  "f": "brocoli-atun-y-queso.jpg",
+  "autor": "pelican from Tokyo, Japan",
+  "lic": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Potato_gratin_with_shrimp_and_broccoli_(379175770).jpg"
+ },
+ "noquis-pollo-y-espinacas": {
+  "f": "noquis-pollo-y-espinacas.jpg",
+  "autor": "Sharon",
+  "lic": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Grilled_gnocchi_with_red_pepper_cashew_cream,_2008.jpg"
  }
 };
