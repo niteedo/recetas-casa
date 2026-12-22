@@ -1,0 +1,6 @@
+#puerta{position:fixed;inset:0;z-index:20;background:light-dark(#d33820,#a62a16);color:#fff;overflow:auto;display:grid;padding:24px}
+#puerta form{width:min(100%,420px);margin:auto}
+#puerta .in{background:#fff;color:#2b110c;border-color:#fff}
+#puerta .err{min-height:1.5em;font-weight:600}
+#carga{background:var(--yolk);color:var(--onyolk);padding-block:14px;font-weight:600}#carga .row{justify-content:space-between}
+footer{padding-block:12px 40px}

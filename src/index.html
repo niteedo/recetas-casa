@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Recetas de casa</title>
+<meta name="claude:search" content="Recetario familiar compartido en español. Guarda las recetas de casa con fotos, ingredientes y pasos, propone un plato con el botón ¿Qué como hoy?, genera el menú semanal de comidas y cenas de lunes a domingo y saca la lista de la compra. Colores tomate y yema con platos ilustrados. También: planificador de comidas, meal planner, recipe box.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Paytone+One&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1d0e0b);--ink:light-dark(#2b110c,#ffeee6);--soft:light-dark(#76534b,#d3aca1);
+--card:light-dark(#fff3ea,#2f1914);--line:light-dark(#f0d9cd,#4a2a22);
+--tom:light-dark(#d33820,#a62a16);--tomtxt:light-dark(#b92b15,#ff9d87);--deep:light-dark(#a82612,#7d1d0d);
+--yolk:#ffcb3d;--onyolk:#3a1a08;--focus:light-dark(#1b4fa0,#ffcb3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:"Paytone One",Figtree,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,52px)}h2{font-size:26px}h3{font-size:18px;line-height:1.2}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+a{color:inherit}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:23px;font-weight:600;background:var(--card);color:var(--ink);text-decoration:none}
+.hero .btn.o{color:#fff}
+.btn.y{background:var(--yolk);color:var(--onyolk)}
+.btn.t{background:var(--tom);color:#fff}
+.btn.o{background:none;box-shadow:inset 0 0 0 2px currentColor}
+.btn.danger{background:none;color:var(--tomtxt)}
+.btn:disabled{opacity:.55;cursor:default}
+.ib{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}
+.ib:hover{background:var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;background:var(--card);font-weight:600;font-size:15px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.in{width:100%;min-height:48px;padding:11px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);font-size:16px}
+textarea.in{min-height:120px;resize:vertical;line-height:1.5}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+
+header{background:var(--tom);color:#fff}
+header .w{display:flex;align-items:center;gap:20px;min-height:60px}
+header b{font:400 20px/1 "Paytone One",Figtree,sans-serif;flex:1}
+claude-share{--claude-color:#fff;--claude-background:transparent}
+nav{position:fixed;inset:auto 0 0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 8px;font-size:13px;font-weight:600;text-decoration:none;color:var(--soft)}
+nav a[aria-current]{color:var(--tomtxt)}
+nav a:focus-visible{outline-offset:-4px}
+
+/* Hoy */
+.hero{background:var(--tom);color:#fff;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding-block:14px 30px}
+.dish{position:relative;width:min(74vw,330px);aspect-ratio:1;margin:0 auto 22px;border-radius:50%;filter:none}
+.dish::before{content:"";position:absolute;inset:3% -3% -5% 3%;border-radius:50%;background:var(--deep)}
+.dish>*{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.dish img{border:10px solid #fffaf3}
+.spin>*{animation:sp .9s cubic-bezier(.3,.1,.2,1)}
+@keyframes sp{from{transform:rotate(-540deg)}to{transform:none}}
+.seg{display:inline-flex;background:var(--deep);border-radius:24px;padding:4px}
+.seg button{min-height:44px;padding:0 20px;border-radius:20px;font-weight:600;color:#fff}
+.seg button[aria-pressed=true]{background:#fff;color:#a82612}
+.hero .chip{background:var(--deep);color:#fff}.hero .chip[aria-pressed=true]{background:#fff;color:#a82612}
+.hero .txt{display:grid;gap:16px;align-content:center;justify-items:start}
+.hero .btn.y{min-height:58px;border-radius:29px;padding:0 28px;font-size:19px;font-weight:700}
+.hero .sub{font-size:17px}
+@media(min-width:680px){.hero .w{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;padding-block:32px 48px}.dish{order:2;width:min(100%,440px)}}
+
+section{padding-block:28px}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+
+/* Tarjetas */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,210px),1fr));gap:22px 14px}
+.rc{position:relative}
+.rc a{display:block;text-decoration:none}
+.ph{display:grid;place-items:center;aspect-ratio:1;border-radius:20px;overflow:hidden;background:var(--f,#ffcb3d)}
+.ph svg{width:88%;height:88%}.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.rc h3{margin:10px 0 3px;font-size:17px;overflow-wrap:break-word}
+.rc a:hover h3{color:var(--tomtxt)}
+.meta{color:var(--soft);font-size:14px}
+.fav{position:absolute;top:6px;right:6px;background:#fff;color:#b92b15;border-radius:50%}
+.fav:hover{background:#ffe9e0}.fav[aria-pressed=true] svg{fill:#d33820}
+.fil{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 12px;margin-inline:-4px;scrollbar-width:none}
+.fil>*{flex:none}
+.find{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-bottom:10px}
+.find select{width:auto;max-width:34vw}
+.empty{background:var(--card);border-radius:20px;padding:28px 22px;display:grid;gap:14px;justify-items:start}
+
+/* Menú */
+.week{display:flex;align-items:center;gap:4px}
+.week strong{min-width:150px;text-align:center}
+.day{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:14px 0;border-top:1px solid var(--line)}
+.day>h3{display:flex;gap:8px;align-items:baseline}
+.day>h3 span{font:500 14px Figtree,sans-serif;color:var(--soft)}
+.day.now>h3{color:var(--tomtxt)}
+.slot{display:flex;align-items:center;gap:2px;background:var(--card);border-radius:16px;padding:6px}
+.slot.off{background:none;box-shadow:inset 0 0 0 2px var(--line)}
+.slot .go{flex:1;display:flex;align-items:center;gap:12px;text-align:start;min-height:56px;border-radius:12px}
+.slot .ph{width:56px;border-radius:12px;flex:none}
+.slot small{display:block;font-size:13px;color:var(--soft)}
+.slot b{font-weight:600;line-height:1.25;display:block}
+.slot .lock[aria-pressed=true]{background:var(--yolk);color:var(--onyolk)}
+@media(min-width:760px){.day{grid-template-columns:120px minmax(0,1fr) minmax(0,1fr);align-items:center}.day>h3{display:block}.day>h3 span{display:block;margin-top:3px}
+nav{position:static;display:flex;border:0;background:none;padding:0}nav a{flex-direction:row;color:#fff;padding:0 14px;min-height:44px;border-radius:22px;font-size:15px}nav a[aria-current]{background:var(--deep);color:#fff}nav svg.i{width:19px;height:19px}
+body{padding-bottom:0}header .w{min-height:68px}}
+
+/* Compra */
+.shop{columns:2 320px;column-gap:40px}
+.shop div{break-inside:avoid;margin-bottom:24px}
+.shop h3{margin-bottom:6px}
+.it{display:flex;align-items:center;gap:12px;min-height:46px;border-top:1px solid var(--line);cursor:pointer}
+.it span{flex:1}.it em{font-style:normal;color:var(--soft);font-size:15px;text-align:end}
+.it input{width:22px;height:22px;accent-color:#d33820;flex:none;margin:0}
+.it:has(:checked) span{text-decoration:line-through;color:var(--soft)}
+.step{display:inline-flex;align-items:center;background:var(--card);border-radius:22px}
+.step b{min-width:92px;text-align:center;font-weight:600}
+
+/* Ficha */
+.fi{display:grid;gap:26px;grid-template-columns:minmax(0,1fr)}
+.fi .ph{aspect-ratio:4/3;border-radius:24px}
+.fi .ph svg{width:auto;height:94%}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;border-radius:24px}
+.gal .ph{flex:0 0 100%;scroll-snap-align:start}
+.fi ol{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:14px}
+.fi li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;max-width:66ch}
+.fi li::before{content:counter(s);font:400 17px/34px "Paytone One",sans-serif;text-align:center;background:var(--yolk);color:var(--onyolk);border-radius:50%;height:34px}
+.note{background:var(--card);border-radius:16px;padding:14px 16px;display:grid;gap:10px;justify-items:start}
+@media(min-width:820px){.fi{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:44px}}
+.stk{display:grid;gap:18px;align-content:start}
+
+/* Diálogos */
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);border-radius:24px;width:min(640px,calc(100vw - 24px));max-height:min(88dvh,900px);overflow:auto}
+dialog::backdrop{background:#2b0b05b3}
+dialog>form,dialog>div{padding:20px;display:grid;gap:16px}
+.fld{display:grid;gap:6px}.fld>span,.fld>label{font-weight:600}
+.fld small{color:var(--soft);font-size:14px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px}
+.ths{display:flex;flex-wrap:wrap;gap:10px}
+.th{position:relative;width:92px;height:92px;border-radius:14px;overflow:hidden}
+.th img{width:100%;height:100%;object-fit:cover}
+.th button{position:absolute;top:0;right:0;width:44px;height:44px;display:grid;place-items:center}
+.th button svg{background:#2b110c;color:#fff;border-radius:50%;padding:4px;width:26px;height:26px}
+.addp{width:92px;height:92px;border-radius:14px;border:2px dashed var(--soft);display:grid;place-items:center;align-content:center;font-size:14px;font-weight:600;cursor:pointer;gap:4px}
+.addp:focus-within{outline:3px solid var(--focus)}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.foot{position:sticky;bottom:0;background:var(--bg);margin:0 -20px -20px;padding:14px 20px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end;z-index:2}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:4px 10px;border-radius:14px;text-align:start;font-weight:600}
+.opt:hover{background:var(--card)}.opt .ph{width:48px;border-radius:10px;flex:none}
+.opts{display:grid;gap:2px}
+#toast{position:fixed;z-index:9;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:16px;padding:8px 8px 8px 18px;display:flex;align-items:center;gap:10px;min-height:52px;width:max-content;max-width:calc(100vw - 24px);border:0;margin:0;inset-block-start:auto}
+#toast button{flex:none;min-height:44px;padding:0 14px;font-weight:700;text-decoration:underline}
+#toast span{padding-right:10px}
+#state{padding-block:14px;background:var(--yolk);color:var(--onyolk);font-weight:500}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w"><b>Recetas de casa</b>
+<nav aria-label="Secciones" id="nav"></nav>
+<claude-share></claude-share></div></header>
+<div id="state" role="status"><div class="w" id="stateT">Cargando vuestras recetas…</div></div>
+
+<main>
+<div id="v-hoy">
+  <div class="hero"><div class="w">
+    <div class="dish" id="dish"></div>
+    <div class="txt">
+      <h1 id="hTit">¿Qué comemos hoy?</h1>
+      <p class="sub" id="hSub" aria-live="polite"></p>
+      <div class="row"><div class="seg" id="segM"><button data-m="comida">Comida</button><button data-m="cena">Cena</button></div></div>
+      <button class="btn y" id="spin"></button>
+      <div class="row" id="hAct"></div>
+      <div class="row"><button class="chip" id="fRap" aria-pressed="false">Rápido, 30 min</button><button class="chip" id="fFav" aria-pressed="false">Favoritas</button></div>
+    </div>
+  </div></div>
+  <section class="w"><div class="top"><h2>En el menú de hoy</h2><a class="btn" href="#menu">Ver la semana</a></div><div class="two" id="hoyMenu"></div></section>
+  <section class="w"><h2 id="olvT" style="margin-bottom:18px">Hace tiempo que no las hacéis</h2><div class="grid" id="olvid"></div></section>
+</div>
+
+<section class="w" id="v-recetas" hidden>
+  <div class="top"><h1>Recetas</h1><button class="btn t" data-new><svg class="i"><use href="#i-plus"/></svg>Añadir receta</button></div>
+  <div class="find"><input class="in" id="q" type="search" placeholder="Plato o ingrediente" aria-label="Buscar recetas">
+  <select class="in" id="ord" aria-label="Ordenar"><option value="az">A – Z</option><option value="t">Más rápidas</option><option value="n">Más hechas</option><option value="u">Recién añadidas</option></select></div>
+  <div class="fil" id="fil"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="w" id="v-ficha" hidden></section>
+
+<section class="w" id="v-menu" hidden>
+  <div class="top"><h1>Menú semanal</h1><div class="week" data-week></div></div>
+  <div class="row" style="margin-bottom:18px"><button class="btn t" id="gen"><svg class="i"><use href="#i-dice"/></svg><span></span></button><button class="btn" id="cpMenu"><svg class="i"><use href="#i-copy"/></svg>Copiar</button><button class="btn danger" id="clr">Vaciar</button></div>
+  <div id="days"></div>
+</section>
+
+<section class="w" id="v-compra" hidden>
+  <div class="top"><h1>Lista de la compra</h1><div class="week" data-week></div></div>
+  <div class="row" style="margin-bottom:14px"><div class="step"><button class="ib" id="pm" aria-label="Menos personas"><svg class="i"><use href="#i-minus"/></svg></button><b id="pn"></b><button class="ib" id="pp" aria-label="Más personas"><svg class="i"><use href="#i-plus"/></svg></button></div><button class="btn" id="cpShop"><svg class="i"><use href="#i-copy"/></svg>Copiar lista</button></div>
+  <form class="find" id="xf"><input class="in" id="xt" placeholder="Añade algo más: pan, café…" aria-label="Añadir a la lista" autocomplete="off"><button class="btn t">Añadir</button></form>
+  <p class="meta" id="sSum" style="margin:6px 0 20px"></p>
+  <div class="shop" id="shop"></div>
+</section>
+</main>
+
+<dialog id="ed" aria-labelledby="edT"><form id="edF" novalidate>
+  <h2 id="edT">Nueva receta</h2>
+  <div class="fld"><label for="e-n">Nombre del plato</label><input class="in" id="e-n" autocomplete="off"><small id="e-err" role="alert"></small></div>
+  <div class="fld" id="e-phw"><span>Fotos</span><div class="ths" id="e-ph"></div><small>La primera es la portada.</small></div>
+  <div class="fld"><span>¿Para cuándo?</span><div class="row"><button type="button" class="chip" data-mo="comida">Comida</button><button type="button" class="chip" data-mo="cena">Cena</button></div></div>
+  <div class="pair"><div class="fld"><label for="e-t">Tipo</label><select class="in" id="e-t"></select></div><div class="fld"><label for="e-m">Minutos</label><input class="in" id="e-m" type="number" inputmode="numeric" min="1"></div><div class="fld"><label for="e-r">Personas</label><input class="in" id="e-r" type="number" inputmode="numeric" min="1"></div></div>
+  <div id="aiW" class="note" hidden><p>Con el nombre basta: Claude propone ingredientes y pasos, y luego los corriges.</p><button type="button" class="btn y" id="ai">Completar con Claude</button><small id="aiS" role="status"></small></div>
+  <div class="fld"><label for="e-i">Ingredientes</label><textarea class="in" id="e-i" placeholder="400 g garbanzos cocidos&#10;1 cebolla&#10;2 dientes ajo"></textarea><small>Uno por línea, con la cantidad delante. Así se suman en la compra.</small></div>
+  <div class="fld"><label for="e-p">Pasos</label><textarea class="in" id="e-p" placeholder="Un paso por línea"></textarea></div>
+  <div class="fld"><label for="e-o">Notas</label><textarea class="in" id="e-o" style="min-height:76px" placeholder="Trucos, variantes, de quién es la receta…"></textarea></div>
+  <div class="foot"><button type="button" class="btn" id="edX">Cancelar</button><button class="btn t" id="edS">Guardar receta</button></div>
+</form></dialog>
+<dialog id="dl"><div id="dlB"></div></dialog>
+<div id="toast" role="status" popover="manual" hidden></div>
+
+<svg hidden><defs>
+<symbol id="i-hoy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M2 4v5a2 2 0 0 0 2 2M4 4v17M22 4c-3 2-3 7-1 9v8"/></symbol>
+<symbol id="i-recetas" viewBox="0 0 24 24"><path d="M5 4h13a1 1 0 0 1 1 1v15H6a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1zM4 18a2 2 0 0 1 2-2h13M8 8h7"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 2v5M16 2v5"/></symbol>
+<symbol id="i-compra" viewBox="0 0 24 24"><path d="M3 9h18l-2 11H5zM8 9l3-6M16 9l-3-6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-dice" viewBox="0 0 24 24"><path d="M4 7h4l9 10h4M4 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h4"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 7h4l2-3h4l2 3h4v13H4z"/><circle cx="12" cy="13" r="4"/></symbol>
+</defs></svg>
+
+<script src="platos.js"></script>
+<script src="fotos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
